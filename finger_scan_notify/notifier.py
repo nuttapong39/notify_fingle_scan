@@ -3,9 +3,12 @@ import json
 from datetime import datetime
 from database import get_api_config, add_notify_log
 
+# (label, is_checkin)
 SCAN_TYPE_MAP = {
-    '0': 'checkin', '1': 'checkin', '2': 'checkin', '3': 'checkin',
-    '4': 'checkout', '5': 'checkout',
+    '0': ('เข้างาน',        True),
+    '1': ('ออกงาน',         False),
+    '4': ('เข้างานพิเศษ',   True),
+    '5': ('ออกงานพิเศษ',    False),
 }
 
 EMPLOYEE_TYPE_COLOR = {
@@ -31,8 +34,7 @@ def _dt(scan_row):
     return (parts[0] if parts else '-'), (parts[1][:8] if len(parts) > 1 else '-')
 
 def _scan_label(scan_row):
-    k = SCAN_TYPE_MAP.get(str(scan_row.get('SCAN_TYPE', '')), 'checkin')
-    return ('เข้างาน', True) if k == 'checkin' else ('ออกงาน', False)
+    return SCAN_TYPE_MAP.get(str(scan_row.get('SCAN_TYPE', '')), ('เข้างาน', True))
 
 # ═══════════════════════════════════════════════════════════════
 #  LINE NOTIFY
